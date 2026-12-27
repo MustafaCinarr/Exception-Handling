@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: exception-management
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/trainDb
+    username: postgres
+    password: user1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+    show-sql: true
