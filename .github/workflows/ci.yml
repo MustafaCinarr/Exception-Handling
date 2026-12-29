@@ -1,4 +1,3 @@
-
 name: Exception Management CI
 
 on:
@@ -40,6 +39,11 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+
+      - name: Check database environment
+        run: |
+          echo "Database URL: $SPRING_DATASOURCE_URL"
+          echo "Database User: $SPRING_DATASOURCE_USERNAME"
 
       - name: Build and test with Maven
         working-directory: ./exception-management
