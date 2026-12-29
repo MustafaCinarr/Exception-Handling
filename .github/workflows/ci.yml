@@ -1,3 +1,4 @@
+
 name: Exception Management CI
 
 on:
@@ -9,6 +10,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: trainDb
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: user1234
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d trainDb"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/trainDb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: user1234
 
     steps:
       - name: Checkout repository
