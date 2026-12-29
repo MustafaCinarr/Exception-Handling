@@ -3,7 +3,7 @@ spring:
     name: exception-management
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/trainDb
+    url: jdbc:postgresql://db:5432/trainDb
     username: postgres
     password: user1234
     driver-class-name: org.postgresql.Driver

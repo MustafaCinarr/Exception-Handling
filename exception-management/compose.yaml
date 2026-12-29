@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    container_name: exception-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    container_name: exception-db
+    environment:
+      POSTGRES_DB: trainDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: user1234
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
